@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>How much / How many Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap');
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #1a1a1a;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .game-container {
+            width: 100vw;
+            height: 100vh;
+            background-image: url('https://i.postimg.cc/sDQ5jd7X/clean-image-(95).png');
+            background-size: cover;
+            background-position: center bottom;
+            position: relative;
+        }
+
+        .score-badge {
+            background: #f97316; /* Оранжевый цвет */
+            padding: 10px 30px;
+            border-radius: 50px;
+            border: 4px solid #c2410c;
+            font-size: 28px;
+            font-weight: 800;
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(234, 88, 12, 0.4);
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            z-index: 30;
+            white-space: nowrap;
+        }
+
+        .game-object {
+            position: absolute;
+            top: 6%; /* Еда расположена выше */
+            width: 140px;
+            height: 140px;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        @media (min-width: 768px) {
+            .game-object {
+                width: 180px;
+                height: 180px;
+                top: 5%;
+            }
+        }
+
+        .game-object img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.4));
+        }
+
+        @keyframes pulse-glow {
+            0% { filter: drop-shadow(0 0 15px #f59e0b); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 40px #fcd34d); transform: scale(1.08) rotate(2deg); }
+            100% { filter: drop-shadow(0 0 15px #f59e0b); transform: scale(1); }
+        }
+
+        .glow-pulse {
+            animation: pulse-glow 2s infinite ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-15px); }
+            50% { transform: translateX(15px); }
+            75% { transform: translateX(-15px); }
+        }
+
+        .shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        .text-pop {
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
+            50% { transform: translateX(-50%) translateY(-20px) scale(1.05); }
+        }
+
+        .bounce {
+            animation: bounce 0.5s ease-in-out;
+        }
+
+        #quiz-modal {
+            background: linear-gradient(145deg, #fff7ed, #ffedd5);
+            border: 8px solid #f97316;
+            border-radius: 40px;
+            box-shadow: 15px 15px 40px rgba(0,0,0,0.4), 
+                        inset 0 0 20px rgba(245, 158, 11, 0.2);
+            max-width: 900px;
+            width: 95%;
+        }
+
+        .option-btn {
+            background: linear-gradient(145deg, #fbbf24, #f59e0b);
+            color: white;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            border-radius: 25px;
+            border: 4px solid #d97706;
+            box-shadow: 0 8px 15px rgba(245, 158, 11, 0.4);
+            transition: all 0.2s;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 20px rgba(245, 158, 11, 0.6);
+        }
+
+        .option-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.4);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translate(0, 0) rotate(0deg) scale(0.5); opacity: 1; filter: drop-shadow(0 0 5px rgba(255,255,255,0.8)); }
+            100% { transform: translate(var(--drift), -80vh) rotate(360deg) scale(1.5); opacity: 0; filter: drop-shadow(0 0 15px rgba(255,255,255,0)); }
+        }
+
+        .magic-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 40;
+            font-size: 3.5rem;
+            animation: floatUp 2s ease-out forwards;
+        }
+        
+        #play-again-btn {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container" id="main-scene">
+        <div class="score-badge" id="score-display">0 / 12</div>
+        
+        <!-- Контейнер для котика (поднят еще выше) -->
+        <div id="cat-container" class="absolute bottom-[28%] md:bottom-[32%] left-1/2 -translate-x-1/2 z-10 w-[320px] md:w-[480px] h-auto flex items-end justify-center drop-shadow-2xl pointer-events-none transition-all duration-700">
+            <img id="cat-img" src="https://i.postimg.cc/Y28dGHv6/Gemini-Generated-Image-62nwci62nwci62nw-kopia2.png" alt="Cat" class="w-full h-auto object-contain">
+        </div>
+
+        <!-- Игровой слой для объектов -->
+        <div id="objects-layer" class="relative w-full h-full pointer-events-none z-20"></div>
+
+        <div id="quiz-overlay" class="absolute inset-0 bg-black/60 hidden items-center justify-center z-50">
+            <div id="quiz-modal" class="p-8 md:p-12 text-center flex flex-col items-center mx-4">
+                <h2 id="sentence-text" class="text-3xl md:text-5xl font-extrabold mb-10 text-gray-800 tracking-wide leading-relaxed"></h2>
+                
+                <div id="buttons-container" class="flex flex-col md:flex-row gap-6 md:gap-10 w-full justify-center">
+                    <button class="option-btn text-3xl md:text-4xl px-8 md:px-12 py-5" onclick="checkAnswer('How much')">How much</button>
+                    <button class="option-btn text-3xl md:text-4xl px-8 md:px-12 py-5" onclick="checkAnswer('How many')">How many</button>
+                </div>
+                
+                <!-- Полоска таймера для 7 секунд -->
+                <div id="timer-container" class="w-full mt-10 hidden">
+                    <div class="h-5 w-full bg-gray-200 rounded-full overflow-hidden border-2 border-orange-300">
+                        <div id="timer-bar" class="h-full bg-orange-500 w-full rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="victory-bg" class="absolute inset-0 bg-black/70 backdrop-blur-sm hidden z-50"></div>
+        
+        <div id="victory-text" class="absolute inset-0 hidden flex-col items-center justify-center z-[70] pointer-events-none transition-opacity duration-1000">
+            <div class="text-center">
+                <h1 class="text-6xl md:text-8xl text-white font-extrabold mb-4" style="text-shadow: 0 0 20px #f59e0b, 0 0 40px #d97706;">Purr-fect!</h1>
+                <p class="text-3xl md:text-4xl text-white font-bold" style="text-shadow: 0 4px 8px rgba(0,0,0,0.8);">The cat is very full and happy!</p>
+            </div>
+        </div>
+        
+        <button id="play-again-btn" onclick="location.reload()" class="absolute bottom-12 left-1/2 -translate-x-1/2 hidden bg-orange-500 hover:bg-orange-600 text-white text-3xl font-bold py-5 px-12 rounded-full border-4 border-white shadow-[0_0_20px_rgba(245,158,11,0.6)] transition-transform hover:scale-110 z-[70]">Play Again</button>
+    </div>
+
+    <script>
+        const CONFIG = {
+            objectImages: [
+                "https://i.postimg.cc/JzCHRyRj/Gemini-Generated-Image-g9yvurg9yvurg9yv.png", 
+                "https://i.postimg.cc/Fz2ddz31/Gemini-Generated-Image-dx4uggdx4uggdx4u.png", 
+                "https://i.postimg.cc/0j6KyD63/Gemini-Generated-Image-fyakwlfyakwlfyak.png", 
+                "https://i.postimg.cc/XqTGGqdK/Gemini-Generated-Image-dje8sodje8sodje8.png"  
+            ],
+            finalFoods: [
+                "https://i.postimg.cc/HLBr0BXS/Gemini-Generated-Image-h44ygsh44ygsh44y.png",
+                "https://i.postimg.cc/KYJ17Jtb/Gemini-Generated-Image-xtp8kbxtp8kbxtp8.png" 
+            ],
+            catImages: {
+                start: "https://i.postimg.cc/Y28dGHv6/Gemini-Generated-Image-62nwci62nwci62nw-kopia2.png",   
+                happy: "https://i.postimg.cc/d1j49M4w/Gemini-Generated-Image-8hllw08hllw08hll.png",          
+                victory: "https://i.postimg.cc/8kwZJS7M/Gemini-Generated-Image-v6a0hhv6a0hhv6a0-kopia2.png"  
+            },
+            targetScore: 12
+        };
+
+        // 12 предложений с неразрывными пробелами в конце
+        const gameData = [
+            // How many (6 шт)
+            { q: "<span class='text-orange-500'>_____</span> apples do&nbsp;you&nbsp;want?", ans: "How many", full: "<span class='text-green-600 font-bold'>How many</span> apples do&nbsp;you&nbsp;want?" },
+            { q: "<span class='text-orange-500'>_____</span> friends do&nbsp;you&nbsp;have?", ans: "How many", full: "<span class='text-green-600 font-bold'>How many</span> friends do&nbsp;you&nbsp;have?" },
+            { q: "<span class='text-orange-500'>_____</span> toys are in&nbsp;the&nbsp;box?", ans: "How many", full: "<span class='text-green-600 font-bold'>How many</span> toys are in&nbsp;the&nbsp;box?" },
+            { q: "<span class='text-orange-500'>_____</span> cats do&nbsp;you&nbsp;see?", ans: "How many", full: "<span class='text-green-600 font-bold'>How many</span> cats do&nbsp;you&nbsp;see?" },
+            { q: "<span class='text-orange-500'>_____</span> days are in&nbsp;a&nbsp;week?", ans: "How many", full: "<span class='text-green-600 font-bold'>How many</span> days are in&nbsp;a&nbsp;week?" },
+            { q: "<span class='text-orange-500'>_____</span> cars are in&nbsp;the&nbsp;street?", ans: "How many", full: "<span class='text-green-600 font-bold'>How many</span> cars are in&nbsp;the&nbsp;street?" },
+            
+            // How much (6 шт)
+            { q: "<span class='text-orange-500'>_____</span> milk is in&nbsp;the&nbsp;fridge?", ans: "How much", full: "<span class='text-green-600 font-bold'>How much</span> milk is in&nbsp;the&nbsp;fridge?" },
+            { q: "<span class='text-orange-500'>_____</span> water do&nbsp;you&nbsp;drink?", ans: "How much", full: "<span class='text-green-600 font-bold'>How much</span> water do&nbsp;you&nbsp;drink?" },
+            { q: "<span class='text-orange-500'>_____</span> rice do&nbsp;you&nbsp;want?", ans: "How much", full: "<span class='text-green-600 font-bold'>How much</span> rice do&nbsp;you&nbsp;want?" },
+            { q: "<span class='text-orange-500'>_____</span> chocolate do&nbsp;you&nbsp;eat?", ans: "How much", full: "<span class='text-green-600 font-bold'>How much</span> chocolate do&nbsp;you&nbsp;eat?" },
+            { q: "<span class='text-orange-500'>_____</span> sugar do&nbsp;you&nbsp;want?", ans: "How much", full: "<span class='text-green-600 font-bold'>How much</span> sugar do&nbsp;you&nbsp;want?" },
+            { q: "<span class='text-orange-500'>_____</span> cheese is on&nbsp;the&nbsp;pizza?", ans: "How much", full: "<span class='text-green-600 font-bold'>How much</span> cheese is on&nbsp;the&nbsp;pizza?" }
+        ];
+
+        let currentRound = 0;
+        let currentObj = null;
+
+        const objectsLayer = document.getElementById('objects-layer');
+        const scoreDisplay = document.getElementById('score-display');
+        const overlay = document.getElementById('quiz-overlay');
+        const sentenceEl = document.getElementById('sentence-text');
+        const catContainer = document.getElementById('cat-container');
+        const catImg = document.getElementById('cat-img');
+
+        function playSound(type) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(1046.50, ctx.currentTime + 0.1);
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                } else {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(150, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                }
+                
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.3);
+            } catch(e) {}
+        }
+
+        function triggerHappyCatEffect() {
+            const end = Date.now() + 7000;
+            let lastFrameTime = Date.now();
+            const emojis = ['🐾']; // Только лапки
+            
+            (function frame() {
+                if (Date.now() > end) return;
+                
+                if (Date.now() - lastFrameTime > 250) {
+                    for (let i = 0; i < 2; i++) {
+                        const particle = document.createElement('div');
+                        particle.className = 'magic-particle';
+                        particle.innerText = emojis[0];
+                        
+                        particle.style.left = (Math.random() * 100) + 'vw';
+                        particle.style.top = '100vh';
+                        
+                        const drift = (Math.random() - 0.5) * 400; 
+                        particle.style.setProperty('--drift', drift + 'px');
+                        
+                        const duration = 1.5 + Math.random() * 1.5;
+                        particle.style.animation = `floatUp ${duration}s ease-out forwards`;
+                        
+                        document.body.appendChild(particle);
+                        setTimeout(() => particle.remove(), duration * 1000);
+                    }
+                    lastFrameTime = Date.now();
+                }
+                requestAnimationFrame(frame);
+            }());
+        }
+
+        function updateScore() {
+            scoreDisplay.innerText = `${currentRound} / ${CONFIG.targetScore}`;
+        }
+
+        function spawnObject() {
+            currentObj = document.createElement('div');
+            currentObj.className = 'game-object pointer-events-auto';
+            
+            const imgUrl = CONFIG.objectImages[currentRound % CONFIG.objectImages.length];
+            currentObj.innerHTML = `<img src="${imgUrl}" alt="food">`;
+            
+            objectsLayer.appendChild(currentObj);
+            currentObj.style.left = '-300px';
+            currentObj.style.cursor = 'pointer';
+
+            const triggerOpen = (e) => {
+                if (e) e.preventDefault();
+                if (!currentObj.dataset.clicked) {
+                    currentObj.dataset.clicked = "true";
+                    openBoard();
+                }
+            };
+
+            currentObj.onclick = triggerOpen;
+            currentObj.addEventListener('touchstart', triggerOpen, { passive: false });
+            
+            void currentObj.offsetWidth; // Reflow
+            
+            requestAnimationFrame(() => {
+                currentObj.style.transition = 'left 2.5s ease-in-out';
+                // Располагаем правее (отступ 20-30px от правого края)
+                const targetLeft = window.innerWidth - currentObj.offsetWidth - (window.innerWidth > 768 ? 40 : 20);
+                currentObj.style.left = `${targetLeft}px`;
+            });
+            
+            setTimeout(() => {
+                if (currentObj && !currentObj.dataset.clicked) {
+                    currentObj.classList.add('glow-pulse');
+                }
+            }, 2500);
+        }
+
+        function openBoard() {
+            sentenceEl.classList.remove('text-green-600', 'text-pop');
+            sentenceEl.classList.add('text-gray-800');
+            sentenceEl.innerHTML = gameData[currentRound].q;
+            
+            document.getElementById('buttons-container').style.display = 'flex';
+            document.getElementById('timer-container').style.display = 'none';
+            
+            overlay.style.display = 'flex';
+        }
+
+        function checkAnswer(ans) {
+            const isCorrect = ans === gameData[currentRound].ans;
+            
+            if (isCorrect) {
+                playSound('correct');
+                overlay.style.display = 'none';
+                currentObj.classList.remove('glow-pulse');
+                
+                const rRect = catContainer.getBoundingClientRect();
+                const containerRect = document.querySelector('.game-container').getBoundingClientRect();
+                const targetLeft = rRect.left - containerRect.left + (rRect.width / 2) - (currentObj.offsetWidth / 2);
+                const targetTop = rRect.top - containerRect.top + (rRect.height / 2) - (currentObj.offsetHeight / 2);
+
+                currentObj.style.transition = 'left 1s cubic-bezier(0.5, 0, 1, 0.5), top 1s cubic-bezier(0.5, 0, 1, 0.5), transform 1s, opacity 1.2s';
+                currentObj.style.left = `${targetLeft}px`;
+                currentObj.style.top = `${targetTop}px`;
+                currentObj.style.transform = 'scale(0.2)';
+                currentObj.style.opacity = '0';
+
+                setTimeout(() => {
+                    currentObj.remove();
+                    
+                    // Чередуем котика 2 и котика 3 после каждого правильного ответа
+                    const useCat3 = currentRound % 2 === 1;
+                    catImg.src = useCat3 ? CONFIG.catImages.victory : CONFIG.catImages.happy;
+                    
+                    catContainer.classList.add('bounce');
+                    setTimeout(() => catContainer.classList.remove('bounce'), 500);
+
+                    setTimeout(showCorrectSentence, 2000);
+
+                }, 1000);
+
+            } else {
+                playSound('wrong');
+                const modal = document.getElementById('quiz-modal');
+                modal.classList.add('shake');
+                setTimeout(() => modal.classList.remove('shake'), 400);
+            }
+        }
+
+        function showCorrectSentence() {
+            sentenceEl.classList.remove('text-gray-800');
+            sentenceEl.classList.add('text-gray-800', 'text-pop');
+            sentenceEl.innerHTML = gameData[currentRound].full;
+
+            document.getElementById('buttons-container').style.display = 'none';
+            
+            const timerContainer = document.getElementById('timer-container');
+            timerContainer.style.display = 'block';
+            
+            overlay.style.display = 'flex';
+            triggerHappyCatEffect(); 
+            
+            const timerBar = document.getElementById('timer-bar');
+            timerBar.style.transition = 'none';
+            timerBar.style.width = '100%';
+            void timerBar.offsetWidth; // Reflow
+            
+            timerBar.style.transition = 'width 7s linear';
+            timerBar.style.width = '0%';
+            
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                catImg.src = CONFIG.catImages.start; // Возвращаем Котика 1
+                
+                currentRound++;
+                updateScore();
+                
+                if (currentRound < CONFIG.targetScore) {
+                    spawnObject();
+                } else {
+                    playFinalSequence();
+                }
+            }, 7000);
+        }
+
+        function playFinalSequence() {
+            const createSpecialFood = (url, startX) => {
+                const obj = document.createElement('div');
+                obj.className = 'game-object pointer-events-none z-[60]';
+                obj.innerHTML = `<img src="${url}" alt="special food">`;
+                document.getElementById('objects-layer').appendChild(obj);
+                obj.style.left = `${startX}px`;
+                obj.style.top = '-250px';
+                return obj;
+            };
+
+            const w = window.innerWidth;
+            const f5 = createSpecialFood(CONFIG.finalFoods[0], w * 0.3 - 75);
+            const f6 = createSpecialFood(CONFIG.finalFoods[1], w * 0.7 - 75);
+
+            setTimeout(() => {
+                f5.style.transition = 'top 1.5s ease-out';
+                f6.style.transition = 'top 1.5s ease-out';
+                f5.style.top = '30%';
+                f6.style.top = '30%';
+                f5.classList.add('glow-pulse');
+                f6.classList.add('glow-pulse');
+            }, 100);
+
+            setTimeout(() => {
+                const rRect = catContainer.getBoundingClientRect();
+                const containerRect = document.querySelector('.game-container').getBoundingClientRect();
+                const targetLeft = rRect.left - containerRect.left + (rRect.width / 2) - 75;
+                const targetTop = rRect.top - containerRect.top + (rRect.height / 2) - 75;
+
+                [f5, f6].forEach(f => {
+                    f.style.transition = 'left 1s cubic-bezier(0.5, 0, 1, 0.5), top 1s cubic-bezier(0.5, 0, 1, 0.5), transform 1s, opacity 1.2s';
+                    f.style.left = `${targetLeft}px`;
+                    f.style.top = `${targetTop}px`;
+                    f.style.transform = 'scale(0.2)';
+                    f.style.opacity = '0';
+                });
+                playSound('correct');
+            }, 2500);
+
+            setTimeout(() => {
+                f5.remove();
+                f6.remove();
+                catImg.src = CONFIG.catImages.victory; // Котик 3 (самый счастливый)
+                catContainer.classList.add('bounce');
+                triggerHappyCatEffect();
+            }, 3500);
+
+            setTimeout(() => {
+                showVictory();
+            }, 5500);
+        }
+
+        function showVictory() {
+            document.getElementById('victory-bg').style.display = 'block';
+            
+            const vText = document.getElementById('victory-text');
+            vText.style.display = 'flex';
+            vText.style.opacity = '1';
+            
+            triggerHappyCatEffect();
+            
+            setTimeout(() => {
+                vText.style.opacity = '0'; 
+                
+                setTimeout(() => {
+                    vText.style.display = 'none';
+                    
+                    catContainer.classList.remove('z-10');
+                    catContainer.classList.add('z-[60]'); 
+                    
+                    const playBtn = document.getElementById('play-again-btn');
+                    playBtn.style.display = 'block';
+                    
+                    setTimeout(() => {
+                        playBtn.style.opacity = '1';
+                        playBtn.style.pointerEvents = 'auto';
+                    }, 50);
+                    
+                    triggerHappyCatEffect(); 
+                    
+                }, 1000);
+                
+            }, 5000); 
+        }
+
+        window.onload = () => {
+            // Перемешиваем массив с вопросами (Алгоритм Фишера-Йетса)
+            for (let i = gameData.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [gameData[i], gameData[j]] = [gameData[j], gameData[i]];
+            }
+
+            updateScore();
+            catImg.src = CONFIG.catImages.start;
+            setTimeout(spawnObject, 500);
+        };
+    </script>
+</body>
+</html>
