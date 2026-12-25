@@ -4,437 +4,837 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>How much / How many Game</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="theme-color" content="#f3dcc0">
+    <link rel="icon" href="img/treat-paw.webp" type="image/webp">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap');
+        @font-face {
+            font-family: 'Montserrat';
+            src: url('data:font/woff2;base64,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') format('woff2');
+            font-weight: 700 800;
+            font-display: swap;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        :root {
+            --cat: min(320px, 60vh);
+            --food: min(140px, 26vh);
+            --food-top: 6%;
+            --cat-bottom: 28%;
+        }
+
+        @media (min-width: 768px) {
+            :root {
+                --cat: min(480px, 66vh);
+                --food: min(180px, 26vh);
+                --food-top: 5%;
+                --cat-bottom: 32%;
+            }
+        }
 
         body {
             font-family: 'Montserrat', sans-serif;
             margin: 0;
-            padding: 0;
             overflow: hidden;
-            background-color: #1a1a1a;
+            background: #f3dcc0;
             touch-action: none;
             user-select: none;
             -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
+
+        h1, h2, p { margin: 0; }
+        button { font-family: inherit; }
 
         .game-container {
+            position: relative;
             width: 100vw;
             height: 100vh;
-            background-image: url('https://i.postimg.cc/sDQ5jd7X/clean-image-(95).png');
-            background-size: cover;
-            background-position: center bottom;
-            position: relative;
+            height: 100dvh;
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 0.4s ease-out;
+        }
+        .game-container.loaded { opacity: 1; }
+
+        /* ---------- Комната ---------- */
+        .room {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center bottom;
         }
 
+        .sunlight {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255, 244, 205, 0.75), rgba(255, 244, 205, 0) 100%);
+            animation: sunlight 7s ease-in-out infinite alternate;
+        }
+        @keyframes sunlight { from { opacity: 0.25; } to { opacity: 0.9; } }
+
+        .mote {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 252, 235, 0.95), rgba(255, 240, 200, 0) 70%);
+            opacity: 0;
+            animation: mote linear infinite;
+        }
+        @keyframes mote {
+            0%   { transform: translate(0, 0); opacity: 0; }
+            20%  { opacity: 0.9; }
+            80%  { opacity: 0.7; }
+            100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+        }
+
+        /* ---------- Счёт ---------- */
         .score-badge {
-            background: #f97316; /* Оранжевый цвет */
+            position: absolute;
+            right: 30px;
+            bottom: 30px;
+            z-index: 30;
             padding: 10px 30px;
             border-radius: 50px;
             border: 4px solid #c2410c;
+            background: linear-gradient(#fb8a3c, #f06a10);
+            color: #fff;
             font-size: 28px;
             font-weight: 800;
-            color: #ffffff;
-            box-shadow: 0 4px 15px rgba(234, 88, 12, 0.4);
-            position: absolute;
-            bottom: 30px;
-            right: 30px;
-            z-index: 30;
+            font-variant-numeric: tabular-nums;
             white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(234, 88, 12, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.35);
         }
+
+        /* ---------- Кот ---------- */
+        #cat-container {
+            position: absolute;
+            left: 50%;
+            bottom: var(--cat-bottom);
+            z-index: 10;
+            width: var(--cat);
+            height: var(--cat);
+            margin-left: calc(var(--cat) / -2);
+            pointer-events: none;
+        }
+        #cat-container.on-top { z-index: 60; }
+
+        .cat-shadow {
+            position: absolute;
+            left: 24%;
+            top: 90%;
+            width: 60%;
+            height: 10%;
+            background: radial-gradient(closest-side, rgba(45, 35, 40, 0.5), rgba(45, 35, 40, 0));
+        }
+
+        .cat-rays {
+            position: absolute;
+            inset: -25%;
+            opacity: 0;
+            background: repeating-conic-gradient(rgba(255, 214, 120, 0.55) 0 10deg, rgba(255, 214, 120, 0) 10deg 24deg);
+            -webkit-mask: radial-gradient(closest-side, #000 25%, transparent);
+            mask: radial-gradient(closest-side, #000 25%, transparent);
+            transition: opacity 1.2s ease-out;
+        }
+        #cat-container.on-top .cat-rays { opacity: 1; animation: rays 40s linear infinite; }
+        @keyframes rays { to { transform: rotate(360deg); } }
+
+        #cat-body, .cat-breathe { position: absolute; inset: 0; transform-origin: 48% 96%; }
+        .cat-breathe { animation: breathe 3.4s ease-in-out infinite; }
+        @keyframes breathe {
+            0%, 100% { transform: scale(1, 1); }
+            50% { transform: scale(0.994, 1.014); }
+        }
+
+        .cat-pose {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+        }
+        .cat-pose.active { opacity: 1; }
+
+        /* Хвост - отдельный слой позади тела */
+        .cat-tail {
+            position: absolute;
+            left: 65.43%;
+            top: 66.41%;
+            width: 22.46%;
+            height: 25.39%;
+            transform-origin: 9.8% 82.7%;
+            animation: tail 2.8s ease-in-out infinite alternate;
+        }
+        #cat-container.happy .cat-tail { animation-duration: 0.7s; }
+        @keyframes tail { from { transform: rotate(-6deg); } to { transform: rotate(5deg); } }
+
+        /* ---------- Еда ---------- */
+        #objects-layer { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
 
         .game-object {
             position: absolute;
-            top: 6%; /* Еда расположена выше */
-            width: 140px;
-            height: 140px;
-            z-index: 20;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            left: 0;
+            top: 0;
+            width: var(--food);
+            height: var(--food);
+            pointer-events: auto;
+            cursor: pointer;
+            will-change: transform;
         }
-        
-        @media (min-width: 768px) {
-            .game-object {
-                width: 180px;
-                height: 180px;
-                top: 5%;
-            }
+        .game-object.special { pointer-events: none; }
+
+        .food-bob { position: absolute; inset: 0; animation: bob 1.25s ease-in-out infinite alternate; }
+        @keyframes bob {
+            from { transform: translateY(-5px) rotate(-5deg); }
+            to   { transform: translateY(5px) rotate(5deg); }
         }
 
-        .game-object img {
+        .food-pulse { position: absolute; inset: 0; }
+        .food-pulse img {
+            display: block;
             width: 100%;
             height: 100%;
             object-fit: contain;
             pointer-events: none;
-            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.4));
+            filter: drop-shadow(0 8px 8px rgba(80, 40, 10, 0.35));
         }
 
-        @keyframes pulse-glow {
-            0% { filter: drop-shadow(0 0 15px #f59e0b); transform: scale(1); }
-            50% { filter: drop-shadow(0 0 40px #fcd34d); transform: scale(1.08) rotate(2deg); }
-            100% { filter: drop-shadow(0 0 15px #f59e0b); transform: scale(1); }
+        .food-glow {
+            position: absolute;
+            inset: -28%;
+            border-radius: 50%;
+            opacity: 0;
+            background: radial-gradient(closest-side, rgba(255, 226, 110, 0.95), rgba(251, 176, 40, 0.5) 50%, rgba(245, 158, 11, 0));
+        }
+        .ready .food-glow { animation: glow 2s ease-in-out infinite; }
+        .ready .food-pulse { animation: pulse 2s ease-in-out infinite; }
+        @keyframes glow {
+            0%, 100% { opacity: 0.45; transform: scale(0.88); }
+            50% { opacity: 1; transform: scale(1.08); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08) rotate(2deg); }
         }
 
-        .glow-pulse {
-            animation: pulse-glow 2s infinite ease-in-out;
+        .twinkle {
+            position: absolute;
+            width: 20%;
+            height: 20%;
+            opacity: 0;
+            background: #fffbe6;
+            clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+        }
+        .twinkle:nth-child(2) { left: 2%; top: 12%; }
+        .twinkle:nth-child(3) { right: 0; top: 22%; animation-delay: 0.6s !important; }
+        .twinkle:nth-child(4) { left: 16%; bottom: 6%; animation-delay: 1.2s !important; }
+        .ready .twinkle { animation: twinkle 1.8s ease-in-out infinite; }
+        @keyframes twinkle {
+            0%, 70%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+            35% { opacity: 1; transform: scale(1.1) rotate(45deg); }
         }
 
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-15px); }
-            50% { transform: translateX(15px); }
-            75% { transform: translateX(-15px); }
+        /* ---------- Затемнение, частицы, вопрос ---------- */
+        #dim {
+            position: absolute;
+            inset: 0;
+            z-index: 50;
+            pointer-events: none;
+            opacity: 0;
+            background: rgba(20, 10, 4, 0.6);
+            transition: opacity 0.25s ease-out;
         }
+        #dim.on { opacity: 1; }
+        #dim.victory { opacity: 1; background: radial-gradient(circle at 50% 45%, rgba(70, 32, 8, 0.72), rgba(16, 8, 4, 0.86)); }
 
-        .shake {
-            animation: shake 0.4s ease-in-out;
-        }
+        #fx { position: absolute; inset: 0; z-index: 55; width: 100%; height: 100%; pointer-events: none; }
 
-        .text-pop {
-            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        #quiz-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 57;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.18s ease-out, visibility 0s 0.18s;
         }
-
-        @keyframes popIn {
-            0% { transform: scale(0.9); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
-            50% { transform: translateX(-50%) translateY(-20px) scale(1.05); }
-        }
-
-        .bounce {
-            animation: bounce 0.5s ease-in-out;
-        }
+        #quiz-overlay.open { visibility: visible; opacity: 1; transition: opacity 0.18s ease-out; }
 
         #quiz-modal {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 900px;
+            padding: 32px;
+            text-align: center;
             background: linear-gradient(145deg, #fff7ed, #ffedd5);
             border: 8px solid #f97316;
             border-radius: 40px;
-            box-shadow: 15px 15px 40px rgba(0,0,0,0.4), 
-                        inset 0 0 20px rgba(245, 158, 11, 0.2);
-            max-width: 900px;
-            width: 95%;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(245, 158, 11, 0.2);
         }
+        .open #quiz-modal { animation: modalIn 0.42s cubic-bezier(0.2, 1.35, 0.4, 1); }
+        @keyframes modalIn { from { transform: translateY(40px) scale(0.86); } to { transform: none; } }
+
+        #sentence-text {
+            margin-bottom: 40px;
+            color: #1f2937;
+            font-size: 1.875rem;
+            font-weight: 800;
+            line-height: 1.4;
+            letter-spacing: 0.025em;
+        }
+        .blank { color: #f97316; animation: blank 1.1s ease-in-out infinite alternate; }
+        @keyframes blank { from { opacity: 1; } to { opacity: 0.4; } }
+        .answer {
+            display: inline-block;
+            color: #16a34a;
+            animation: answerPop 0.6s 0.2s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+        }
+        @keyframes answerPop { from { transform: scale(0.4) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+        #buttons-container { display: flex; flex-direction: column; gap: 24px; width: 100%; justify-content: center; }
 
         .option-btn {
-            background: linear-gradient(145deg, #fbbf24, #f59e0b);
-            color: white;
-            font-weight: 800;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-            border-radius: 25px;
+            padding: 20px 32px;
             border: 4px solid #d97706;
-            box-shadow: 0 8px 15px rgba(245, 158, 11, 0.4);
-            transition: all 0.2s;
+            border-radius: 25px;
+            background: linear-gradient(145deg, #fbbf24, #f59e0b);
+            color: #fff;
+            font-size: 1.875rem;
+            line-height: 1.2;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 6px 0 #b45309, 0 12px 18px rgba(245, 158, 11, 0.4);
             cursor: pointer;
-            user-select: none;
+            transition: transform 0.15s, box-shadow 0.15s;
         }
-
-        .option-btn:hover {
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 12px 20px rgba(245, 158, 11, 0.6);
+        .open .option-btn { animation: btnIn 0.4s 0.1s cubic-bezier(0.2, 1.4, 0.4, 1) backwards; }
+        .open .option-btn:nth-child(2) { animation-delay: 0.18s; }
+        @keyframes btnIn { from { transform: translateY(24px) scale(0.9); opacity: 0; } to { transform: none; opacity: 1; } }
+        @media (hover: hover) {
+            .option-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 9px 0 #b45309, 0 16px 22px rgba(245, 158, 11, 0.5); }
         }
+        .option-btn:active { transform: translateY(5px); box-shadow: 0 1px 0 #b45309, 0 4px 10px rgba(245, 158, 11, 0.4); }
+        .option-btn:focus-visible, #play-again-btn:focus-visible { outline: 4px solid #1f2937; outline-offset: 4px; }
 
-        .option-btn:active {
-            transform: translateY(2px);
-            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.4);
+        #timer-container {
+            display: none;
+            width: 100%;
+            height: 20px;
+            overflow: hidden;
+            border: 2px solid #fdba74;
+            border-radius: 999px;
+            background: #e5e7eb;
         }
+        #timer-bar { width: 100%; height: 100%; border-radius: 999px; background: linear-gradient(#fdba74, #f97316 45%, #ea580c); }
 
-        @keyframes floatUp {
-            0% { transform: translate(0, 0) rotate(0deg) scale(0.5); opacity: 1; filter: drop-shadow(0 0 5px rgba(255,255,255,0.8)); }
-            100% { transform: translate(var(--drift), -80vh) rotate(360deg) scale(1.5); opacity: 0; filter: drop-shadow(0 0 15px rgba(255,255,255,0)); }
-        }
-
-        .magic-particle {
-            position: fixed;
+        /* ---------- Победа ---------- */
+        #victory-text {
+            position: absolute;
+            inset: 0;
+            z-index: 70;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            text-align: center;
+            color: #fff;
             pointer-events: none;
-            z-index: 40;
-            font-size: 3.5rem;
-            animation: floatUp 2s ease-out forwards;
+            transition: opacity 1s;
         }
-        
+        #victory-text h1 {
+            margin-bottom: 16px;
+            font-size: 3.4rem;
+            line-height: 1.05;
+            font-weight: 800;
+            text-shadow: 0 0 20px #f59e0b, 0 0 40px #d97706;
+            animation: victoryPop 0.8s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+        }
+        #victory-text p {
+            font-size: 1.875rem;
+            line-height: 1.25;
+            font-weight: 700;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
+            animation: victoryRise 0.7s 0.35s ease-out backwards;
+        }
+        @keyframes victoryPop { from { transform: scale(0.3) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+        @keyframes victoryRise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
         #play-again-btn {
+            position: absolute;
+            left: 50%;
+            bottom: 48px;
+            z-index: 70;
+            display: none;
+            padding: 20px 48px;
+            border: 4px solid #fff;
+            border-radius: 999px;
+            background: #f97316;
+            color: #fff;
+            font-size: 1.875rem;
+            line-height: 1.2;
+            font-weight: 800;
+            white-space: nowrap;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.6);
+            cursor: pointer;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 1s ease-in-out;
+            transform: translateX(-50%);
+            transition: opacity 1s ease-in-out, transform 0.15s, background-color 0.15s;
+        }
+        #play-again-btn:hover { background: #ea580c; transform: translateX(-50%) scale(1.1); }
+
+        @media (min-width: 768px) {
+            #quiz-modal { padding: 48px; }
+            #sentence-text { font-size: 3rem; line-height: 1.25; }
+            #buttons-container { flex-direction: row; gap: 40px; }
+            .option-btn { font-size: 2.25rem; padding: 20px 48px; }
+            #victory-text h1 { font-size: 6rem; }
+            #victory-text p { font-size: 2.25rem; }
+        }
+
+        /* Телефон в горизонтальном положении */
+        @media (max-height: 480px) {
+            #quiz-modal { padding: 20px 28px; }
+            #sentence-text { font-size: 1.8rem; margin-bottom: 22px; }
+            #buttons-container { flex-direction: row; gap: 20px; }
+            .option-btn { font-size: 1.5rem; padding: 14px 24px; }
+            #victory-text h1 { font-size: 4rem; }
+            #victory-text p { font-size: 1.5rem; }
+            #play-again-btn { bottom: 16px; padding: 12px 32px; font-size: 1.4rem; }
+        }
+
+        /* Пользователь просит меньше движения в настройках системы */
+        @media (prefers-reduced-motion: reduce) {
+            .sunlight, .mote, .cat-breathe, .cat-tail, #cat-container.on-top .cat-rays,
+            .food-bob, .ready .twinkle, .blank { animation: none; }
         }
     </style>
 </head>
 <body>
 
     <div class="game-container" id="main-scene">
+        <img class="room" src="img/room.webp" alt="" fetchpriority="high">
+        <div class="sunlight"></div>
+        <div id="motes"></div>
+
         <div class="score-badge" id="score-display">0 / 12</div>
-        
-        <!-- Контейнер для котика (поднят еще выше) -->
-        <div id="cat-container" class="absolute bottom-[28%] md:bottom-[32%] left-1/2 -translate-x-1/2 z-10 w-[320px] md:w-[480px] h-auto flex items-end justify-center drop-shadow-2xl pointer-events-none transition-all duration-700">
-            <img id="cat-img" src="https://i.postimg.cc/Y28dGHv6/Gemini-Generated-Image-62nwci62nwci62nw-kopia2.png" alt="Cat" class="w-full h-auto object-contain">
+
+        <!-- Кот: три позы лежат друг на друге, поэтому переключаются мгновенно -->
+        <div id="cat-container">
+            <div class="cat-rays"></div>
+            <div class="cat-shadow"></div>
+            <div id="cat-body">
+                <div class="cat-breathe">
+                    <img class="cat-tail" src="img/cat-tail.webp" alt="">
+                    <img class="cat-pose active" data-pose="start" src="img/cat-hungry.webp" alt="Cat">
+                    <img class="cat-pose" data-pose="happy" src="img/cat-yum.webp" alt="">
+                    <img class="cat-pose" data-pose="victory" src="img/cat-wash.webp" alt="">
+                </div>
+            </div>
         </div>
 
-        <!-- Игровой слой для объектов -->
-        <div id="objects-layer" class="relative w-full h-full pointer-events-none z-20"></div>
+        <div id="objects-layer"></div>
 
-        <div id="quiz-overlay" class="absolute inset-0 bg-black/60 hidden items-center justify-center z-50">
-            <div id="quiz-modal" class="p-8 md:p-12 text-center flex flex-col items-center mx-4">
-                <h2 id="sentence-text" class="text-3xl md:text-5xl font-extrabold mb-10 text-gray-800 tracking-wide leading-relaxed"></h2>
-                
-                <div id="buttons-container" class="flex flex-col md:flex-row gap-6 md:gap-10 w-full justify-center">
-                    <button class="option-btn text-3xl md:text-4xl px-8 md:px-12 py-5" onclick="checkAnswer('How much')">How much</button>
-                    <button class="option-btn text-3xl md:text-4xl px-8 md:px-12 py-5" onclick="checkAnswer('How many')">How many</button>
+        <div id="dim"></div>
+        <canvas id="fx"></canvas>
+
+        <div id="quiz-overlay">
+            <div id="quiz-modal">
+                <h2 id="sentence-text"></h2>
+                <div id="buttons-container">
+                    <button class="option-btn" onclick="checkAnswer('How much')">How much</button>
+                    <button class="option-btn" onclick="checkAnswer('How many')">How many</button>
                 </div>
-                
                 <!-- Полоска таймера для 7 секунд -->
-                <div id="timer-container" class="w-full mt-10 hidden">
-                    <div class="h-5 w-full bg-gray-200 rounded-full overflow-hidden border-2 border-orange-300">
-                        <div id="timer-bar" class="h-full bg-orange-500 w-full rounded-full"></div>
-                    </div>
-                </div>
+                <div id="timer-container"><div id="timer-bar"></div></div>
             </div>
         </div>
 
-        <div id="victory-bg" class="absolute inset-0 bg-black/70 backdrop-blur-sm hidden z-50"></div>
-        
-        <div id="victory-text" class="absolute inset-0 hidden flex-col items-center justify-center z-[70] pointer-events-none transition-opacity duration-1000">
-            <div class="text-center">
-                <h1 class="text-6xl md:text-8xl text-white font-extrabold mb-4" style="text-shadow: 0 0 20px #f59e0b, 0 0 40px #d97706;">Purr-fect!</h1>
-                <p class="text-3xl md:text-4xl text-white font-bold" style="text-shadow: 0 4px 8px rgba(0,0,0,0.8);">The cat is very full and happy!</p>
+        <div id="victory-text">
+            <div>
+                <h1>Purr-fect!</h1>
+                <p>The cat is very full and happy!</p>
             </div>
         </div>
-        
-        <button id="play-again-btn" onclick="location.reload()" class="absolute bottom-12 left-1/2 -translate-x-1/2 hidden bg-orange-500 hover:bg-orange-600 text-white text-3xl font-bold py-5 px-12 rounded-full border-4 border-white shadow-[0_0_20px_rgba(245,158,11,0.6)] transition-transform hover:scale-110 z-[70]">Play Again</button>
+
+        <button id="play-again-btn" onclick="location.reload()">Play Again</button>
     </div>
 
     <script>
         const CONFIG = {
-            objectImages: [
-                "https://i.postimg.cc/JzCHRyRj/Gemini-Generated-Image-g9yvurg9yvurg9yv.png", 
-                "https://i.postimg.cc/Fz2ddz31/Gemini-Generated-Image-dx4uggdx4uggdx4u.png", 
-                "https://i.postimg.cc/0j6KyD63/Gemini-Generated-Image-fyakwlfyakwlfyak.png", 
-                "https://i.postimg.cc/XqTGGqdK/Gemini-Generated-Image-dje8sodje8sodje8.png"  
+            // crumbs - цвета крошек, когда кот ест это лакомство
+            treats: [
+                { img: 'img/treat-paw.webp',   crumbs: ['#e2a04a', '#c97f2c', '#f0c27a'] },
+                { img: 'img/treat-fish.webp',  crumbs: ['#7fb5a5', '#5b9488', '#a9d0c2'] },
+                { img: 'img/treat-heart.webp', crumbs: ['#e08468', '#c56249', '#f0a98f'] },
+                { img: 'img/treat-star.webp',  crumbs: ['#f2b26b', '#dd8f45', '#f8cf9c'] }
             ],
-            finalFoods: [
-                "https://i.postimg.cc/HLBr0BXS/Gemini-Generated-Image-h44ygsh44ygsh44y.png",
-                "https://i.postimg.cc/KYJ17Jtb/Gemini-Generated-Image-xtp8kbxtp8kbxtp8.png" 
-            ],
-            catImages: {
-                start: "https://i.postimg.cc/Y28dGHv6/Gemini-Generated-Image-62nwci62nwci62nw-kopia2.png",   
-                happy: "https://i.postimg.cc/d1j49M4w/Gemini-Generated-Image-8hllw08hllw08hll.png",          
-                victory: "https://i.postimg.cc/8kwZJS7M/Gemini-Generated-Image-v6a0hhv6a0hhv6a0-kopia2.png"  
-            },
+            finalFoods: ['img/food-can.webp', 'img/food-pouch.webp'],
+            finalCrumbs: ['#c98d80', '#e0aea0', '#8fcabb'],
             targetScore: 12
         };
 
         // 12 предложений с неразрывными пробелами в конце
         const gameData = [
             // How many (6 шт)
-            { q: "<span class='text-orange-500'>_____</span> apples do&nbsp;you&nbsp;want?", ans: "How many", full: "<span class='text-green-600 font-bold'>How many</span> apples do&nbsp;you&nbsp;want?" },
-            { q: "<span class='text-orange-500'>_____</span> friends do&nbsp;you&nbsp;have?", ans: "How many", full: "<span class='text-green-600 font-bold'>How many</span> friends do&nbsp;you&nbsp;have?" },
-            { q: "<span class='text-orange-500'>_____</span> toys are in&nbsp;the&nbsp;box?", ans: "How many", full: "<span class='text-green-600 font-bold'>How many</span> toys are in&nbsp;the&nbsp;box?" },
-            { q: "<span class='text-orange-500'>_____</span> cats do&nbsp;you&nbsp;see?", ans: "How many", full: "<span class='text-green-600 font-bold'>How many</span> cats do&nbsp;you&nbsp;see?" },
-            { q: "<span class='text-orange-500'>_____</span> days are in&nbsp;a&nbsp;week?", ans: "How many", full: "<span class='text-green-600 font-bold'>How many</span> days are in&nbsp;a&nbsp;week?" },
-            { q: "<span class='text-orange-500'>_____</span> cars are in&nbsp;the&nbsp;street?", ans: "How many", full: "<span class='text-green-600 font-bold'>How many</span> cars are in&nbsp;the&nbsp;street?" },
+            { q: "<span class='blank'>_____</span> apples do&nbsp;you&nbsp;want?", ans: "How many", full: "<span class='answer'>How many</span> apples do&nbsp;you&nbsp;want?" },
+            { q: "<span class='blank'>_____</span> friends do&nbsp;you&nbsp;have?", ans: "How many", full: "<span class='answer'>How many</span> friends do&nbsp;you&nbsp;have?" },
+            { q: "<span class='blank'>_____</span> toys are in&nbsp;the&nbsp;box?", ans: "How many", full: "<span class='answer'>How many</span> toys are in&nbsp;the&nbsp;box?" },
+            { q: "<span class='blank'>_____</span> cats do&nbsp;you&nbsp;see?", ans: "How many", full: "<span class='answer'>How many</span> cats do&nbsp;you&nbsp;see?" },
+            { q: "<span class='blank'>_____</span> days are in&nbsp;a&nbsp;week?", ans: "How many", full: "<span class='answer'>How many</span> days are in&nbsp;a&nbsp;week?" },
+            { q: "<span class='blank'>_____</span> cars are in&nbsp;the&nbsp;street?", ans: "How many", full: "<span class='answer'>How many</span> cars are in&nbsp;the&nbsp;street?" },
             
             // How much (6 шт)
-            { q: "<span class='text-orange-500'>_____</span> milk is in&nbsp;the&nbsp;fridge?", ans: "How much", full: "<span class='text-green-600 font-bold'>How much</span> milk is in&nbsp;the&nbsp;fridge?" },
-            { q: "<span class='text-orange-500'>_____</span> water do&nbsp;you&nbsp;drink?", ans: "How much", full: "<span class='text-green-600 font-bold'>How much</span> water do&nbsp;you&nbsp;drink?" },
-            { q: "<span class='text-orange-500'>_____</span> rice do&nbsp;you&nbsp;want?", ans: "How much", full: "<span class='text-green-600 font-bold'>How much</span> rice do&nbsp;you&nbsp;want?" },
-            { q: "<span class='text-orange-500'>_____</span> chocolate do&nbsp;you&nbsp;eat?", ans: "How much", full: "<span class='text-green-600 font-bold'>How much</span> chocolate do&nbsp;you&nbsp;eat?" },
-            { q: "<span class='text-orange-500'>_____</span> sugar do&nbsp;you&nbsp;want?", ans: "How much", full: "<span class='text-green-600 font-bold'>How much</span> sugar do&nbsp;you&nbsp;want?" },
-            { q: "<span class='text-orange-500'>_____</span> cheese is on&nbsp;the&nbsp;pizza?", ans: "How much", full: "<span class='text-green-600 font-bold'>How much</span> cheese is on&nbsp;the&nbsp;pizza?" }
+            { q: "<span class='blank'>_____</span> milk is in&nbsp;the&nbsp;fridge?", ans: "How much", full: "<span class='answer'>How much</span> milk is in&nbsp;the&nbsp;fridge?" },
+            { q: "<span class='blank'>_____</span> water do&nbsp;you&nbsp;drink?", ans: "How much", full: "<span class='answer'>How much</span> water do&nbsp;you&nbsp;drink?" },
+            { q: "<span class='blank'>_____</span> rice do&nbsp;you&nbsp;want?", ans: "How much", full: "<span class='answer'>How much</span> rice do&nbsp;you&nbsp;want?" },
+            { q: "<span class='blank'>_____</span> chocolate do&nbsp;you&nbsp;eat?", ans: "How much", full: "<span class='answer'>How much</span> chocolate do&nbsp;you&nbsp;eat?" },
+            { q: "<span class='blank'>_____</span> sugar do&nbsp;you&nbsp;want?", ans: "How much", full: "<span class='answer'>How much</span> sugar do&nbsp;you&nbsp;want?" },
+            { q: "<span class='blank'>_____</span> cheese is on&nbsp;the&nbsp;pizza?", ans: "How much", full: "<span class='answer'>How much</span> cheese is on&nbsp;the&nbsp;pizza?" }
         ];
 
         let currentRound = 0;
         let currentObj = null;
+        let answering = false; // вопрос открыт и ждёт ответа
 
-        const objectsLayer = document.getElementById('objects-layer');
-        const scoreDisplay = document.getElementById('score-display');
-        const overlay = document.getElementById('quiz-overlay');
-        const sentenceEl = document.getElementById('sentence-text');
-        const catContainer = document.getElementById('cat-container');
-        const catImg = document.getElementById('cat-img');
+        const $ = (id) => document.getElementById(id);
+        const scene = $('main-scene');
+        const objectsLayer = $('objects-layer');
+        const scoreDisplay = $('score-display');
+        const dim = $('dim');
+        const overlay = $('quiz-overlay');
+        const sentenceEl = $('sentence-text');
+        const buttonsEl = $('buttons-container');
+        const timerContainer = $('timer-container');
+        const timerBar = $('timer-bar');
+        const catContainer = $('cat-container');
+        const catBody = $('cat-body');
+        const catPoses = [...document.querySelectorAll('.cat-pose')];
 
+        /* ---------- Звук: один AudioContext на всю игру ---------- */
+        let audioCtx = null;
         function playSound(type) {
             try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                
+                audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const t = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
                 if (type === 'correct') {
                     osc.type = 'sine';
-                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
-                    osc.frequency.exponentialRampToValueAtTime(1046.50, ctx.currentTime + 0.1);
-                    gain.gain.setValueAtTime(0.1, ctx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                    osc.frequency.setValueAtTime(523.25, t);
+                    osc.frequency.exponentialRampToValueAtTime(1046.50, t + 0.1);
                 } else {
                     osc.type = 'sawtooth';
-                    osc.frequency.setValueAtTime(150, ctx.currentTime);
-                    gain.gain.setValueAtTime(0.1, ctx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                    osc.frequency.setValueAtTime(150, t);
                 }
-                
+                gain.gain.setValueAtTime(0.1, t);
+                gain.gain.exponentialRampToValueAtTime(0.01, t + 0.3);
+
                 osc.connect(gain);
-                gain.connect(ctx.destination);
+                gain.connect(audioCtx.destination);
                 osc.start();
-                osc.stop(ctx.currentTime + 0.3);
-            } catch(e) {}
+                osc.stop(t + 0.3);
+            } catch (e) {}
         }
 
-        function triggerHappyCatEffect() {
-            const end = Date.now() + 7000;
-            let lastFrameTime = Date.now();
-            const emojis = ['🐾']; // Только лапки
-            
-            (function frame() {
-                if (Date.now() > end) return;
-                
-                if (Date.now() - lastFrameTime > 250) {
-                    for (let i = 0; i < 2; i++) {
-                        const particle = document.createElement('div');
-                        particle.className = 'magic-particle';
-                        particle.innerText = emojis[0];
-                        
-                        particle.style.left = (Math.random() * 100) + 'vw';
-                        particle.style.top = '100vh';
-                        
-                        const drift = (Math.random() - 0.5) * 400; 
-                        particle.style.setProperty('--drift', drift + 'px');
-                        
-                        const duration = 1.5 + Math.random() * 1.5;
-                        particle.style.animation = `floatUp ${duration}s ease-out forwards`;
-                        
-                        document.body.appendChild(particle);
-                        setTimeout(() => particle.remove(), duration * 1000);
-                    }
-                    lastFrameTime = Date.now();
+        /* ---------- Частицы: один canvas, работает только когда есть что рисовать ---------- */
+        const fx = (() => {
+            const canvas = $('fx');
+            const ctx = canvas.getContext('2d');
+            let W = 0, H = 0, running = false, last = 0;
+            let parts = [];
+            let pawsUntil = 0, nextPaw = 0;
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                W = scene.clientWidth;
+                H = scene.clientHeight;
+                canvas.width = W * dpr;
+                canvas.height = H * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            // Лапка рисуется один раз и дальше просто копируется
+            const pawSprites = ['#fff1dc', '#ffc56b', '#ff9d4d'].map((color) => {
+                const c = document.createElement('canvas');
+                c.width = c.height = 160;
+                const g = c.getContext('2d');
+                g.fillStyle = color;
+                g.shadowColor = 'rgba(255, 190, 90, 0.7)';
+                g.shadowBlur = 14;
+                g.beginPath();
+                [[43, 74, 13, 18, -0.45], [66, 48, 14, 20, -0.12], [94, 48, 14, 20, 0.12], [117, 74, 13, 18, 0.45]]
+                    .forEach(([x, y, rx, ry, a]) => { g.moveTo(x, y); g.ellipse(x, y, rx, ry, a, 0, Math.PI * 2); });
+                g.moveTo(80, 78);
+                g.bezierCurveTo(98, 78, 116, 104, 112, 120);
+                g.bezierCurveTo(108, 136, 92, 126, 80, 126);
+                g.bezierCurveTo(68, 126, 52, 136, 48, 120);
+                g.bezierCurveTo(44, 104, 62, 78, 80, 78);
+                g.fill();
+                return c;
+            });
+
+            function addPaw() {
+                parts.push({
+                    kind: 'paw', age: 0, life: 1.5 + Math.random() * 1.5,
+                    x: Math.random() * W, drift: (Math.random() - 0.5) * 400,
+                    spin: Math.random() < 0.5 ? -1 : 1,
+                    sprite: pawSprites[Math.floor(Math.random() * pawSprites.length)]
+                });
+            }
+
+            function frame(now) {
+                const dt = Math.min((now - last) / 1000, 0.05);
+                last = now;
+                ctx.clearRect(0, 0, W, H);
+
+                if (now < pawsUntil && now > nextPaw) {
+                    addPaw();
+                    addPaw();
+                    nextPaw = now + 250;
                 }
+
+                parts = parts.filter((p) => (p.age += dt) < p.life);
+                for (const p of parts) {
+                    const k = p.age / p.life;
+                    ctx.save();
+                    if (p.kind === 'paw') {
+                        const e = 1 - (1 - k) * (1 - k); // ease-out
+                        const size = 64 * (0.5 + e);
+                        ctx.globalAlpha = Math.min(1, k * 8) * (1 - e);
+                        ctx.translate(p.x + p.drift * e, H + 40 - H * 0.85 * e);
+                        ctx.rotate(p.spin * e * 1.6);
+                        ctx.drawImage(p.sprite, -size / 2, -size / 2, size, size);
+                    } else {
+                        p.vy += 900 * dt;
+                        p.x += p.vx * dt;
+                        p.y += p.vy * dt;
+                        ctx.globalAlpha = 1 - k * k;
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rot + p.age * p.vr);
+                        ctx.fillStyle = p.color;
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, p.r, p.r * 0.7, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+
+                if (parts.length || now < pawsUntil) requestAnimationFrame(frame);
+                else running = false;
+            }
+
+            function start() {
+                if (running) return;
+                running = true;
+                last = performance.now();
                 requestAnimationFrame(frame);
-            }());
+            }
+
+            return {
+                resize,
+                paws(ms) {
+                    pawsUntil = performance.now() + ms;
+                    start();
+                },
+                crumbs(x, y, colors, count) {
+                    for (let i = 0; i < count; i++) {
+                        const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.6;
+                        const v = 120 + Math.random() * 260;
+                        parts.push({
+                            kind: 'crumb', age: 0, life: 0.6 + Math.random() * 0.5,
+                            x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+                            r: 3 + Math.random() * 5, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 12,
+                            color: colors[i % colors.length]
+                        });
+                    }
+                    start();
+                }
+            };
+        })();
+
+        function triggerHappyCatEffect() {
+            fx.paws(7000); // Только лапки
+        }
+
+        /* ---------- Кот ---------- */
+        function setCat(pose) {
+            catPoses.forEach((img) => img.classList.toggle('active', img.dataset.pose === pose));
+            catContainer.classList.toggle('happy', pose !== 'start');
+        }
+
+        function bounceCat() {
+            catBody.animate([
+                { transform: 'none' },
+                { transform: 'scale(1.06, 0.93)', offset: 0.18 },
+                { transform: 'translateY(-22px) scale(0.97, 1.05)', offset: 0.5 },
+                { transform: 'scale(1.04, 0.96)', offset: 0.8 },
+                { transform: 'none' }
+            ], { duration: 500, easing: 'ease-in-out' });
+        }
+
+        // Точка рта в позе «голодный кот»
+        function catMouth() {
+            const r = catContainer.getBoundingClientRect();
+            return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.345 };
+        }
+
+        /* ---------- Еда ---------- */
+        function createFood(url, extraClass) {
+            const obj = document.createElement('div');
+            obj.className = 'game-object ' + (extraClass || '');
+            obj.innerHTML = `<div class="food-bob"><div class="food-glow"></div><i class="twinkle"></i><i class="twinkle"></i><i class="twinkle"></i>
+                <div class="food-pulse"><img src="${url}" alt="food"></div></div>`;
+            objectsLayer.appendChild(obj);
+            return obj;
+        }
+
+        function place(obj, x, y) {
+            obj.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        }
+
+        function foodTop() {
+            return scene.clientHeight * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--food-top')) / 100);
+        }
+
+        // Правый край с отступом 20-40px
+        function foodRest(obj) {
+            return scene.clientWidth - obj.offsetWidth - (window.innerWidth > 768 ? 40 : 20);
+        }
+
+        // Полёт по дуге в рот, 1 секунда
+        function flyToMouth(obj) {
+            const m = new DOMMatrixReadOnly(getComputedStyle(obj).transform);
+            const half = obj.offsetWidth / 2;
+            const mouth = catMouth();
+            const x0 = m.m41, y0 = m.m42, x1 = mouth.x - half, y1 = mouth.y - half;
+            const cx = (x0 + x1) / 2, cy = Math.min(y0, y1) - scene.clientHeight * 0.1;
+            const frames = [];
+            for (let i = 0; i <= 16; i++) {
+                const p = i / 16, t = p * p * (1.6 - 0.6 * p), u = 1 - t;
+                const x = u * u * x0 + 2 * u * t * cx + t * t * x1;
+                const y = u * u * y0 + 2 * u * t * cy + t * t * y1;
+                frames.push({
+                    transform: `translate3d(${x}px, ${y}px, 0) rotate(${-200 * t}deg) scale(${1 - 0.8 * t})`,
+                    opacity: t > 0.85 ? 1 - (t - 0.85) / 0.15 * 0.8 : 1
+                });
+            }
+            obj.classList.remove('ready');
+            obj.animate(frames, { duration: 1000, fill: 'forwards' });
         }
 
         function updateScore() {
-            scoreDisplay.innerText = `${currentRound} / ${CONFIG.targetScore}`;
+            scoreDisplay.textContent = `${currentRound} / ${CONFIG.targetScore}`;
+            if (currentRound > 0) {
+                scoreDisplay.animate([
+                    { transform: 'scale(1)' }, { transform: 'scale(1.25) rotate(-4deg)' }, { transform: 'scale(1)' }
+                ], { duration: 450, easing: 'cubic-bezier(0.3, 1.4, 0.5, 1)' });
+            }
         }
 
         function spawnObject() {
-            currentObj = document.createElement('div');
-            currentObj.className = 'game-object pointer-events-auto';
-            
-            const imgUrl = CONFIG.objectImages[currentRound % CONFIG.objectImages.length];
-            currentObj.innerHTML = `<img src="${imgUrl}" alt="food">`;
-            
-            objectsLayer.appendChild(currentObj);
-            currentObj.style.left = '-300px';
-            currentObj.style.cursor = 'pointer';
+            const obj = createFood(CONFIG.treats[currentRound % CONFIG.treats.length].img);
+            currentObj = obj;
+            place(obj, -300, foodTop());
 
             const triggerOpen = (e) => {
                 if (e) e.preventDefault();
-                if (!currentObj.dataset.clicked) {
-                    currentObj.dataset.clicked = "true";
+                if (!obj.dataset.clicked) {
+                    obj.dataset.clicked = 'true';
                     openBoard();
                 }
             };
+            obj.onclick = triggerOpen;
+            obj.addEventListener('touchstart', triggerOpen, { passive: false });
 
-            currentObj.onclick = triggerOpen;
-            currentObj.addEventListener('touchstart', triggerOpen, { passive: false });
-            
-            void currentObj.offsetWidth; // Reflow
-            
+            void obj.offsetWidth; // Reflow
+
             requestAnimationFrame(() => {
-                currentObj.style.transition = 'left 2.5s ease-in-out';
-                // Располагаем правее (отступ 20-30px от правого края)
-                const targetLeft = window.innerWidth - currentObj.offsetWidth - (window.innerWidth > 768 ? 40 : 20);
-                currentObj.style.left = `${targetLeft}px`;
+                obj.style.transition = 'transform 2.5s ease-in-out';
+                place(obj, foodRest(obj), foodTop());
             });
-            
+
             setTimeout(() => {
-                if (currentObj && !currentObj.dataset.clicked) {
-                    currentObj.classList.add('glow-pulse');
-                }
+                if (currentObj === obj && !obj.dataset.clicked) obj.classList.add('ready');
             }, 2500);
         }
 
+        /* ---------- Вопрос ---------- */
+        function showOverlay() {
+            overlay.classList.add('open');
+            dim.classList.add('on');
+        }
+
+        function hideOverlay() {
+            overlay.classList.remove('open');
+            dim.classList.remove('on');
+        }
+
         function openBoard() {
-            sentenceEl.classList.remove('text-green-600', 'text-pop');
-            sentenceEl.classList.add('text-gray-800');
             sentenceEl.innerHTML = gameData[currentRound].q;
-            
-            document.getElementById('buttons-container').style.display = 'flex';
-            document.getElementById('timer-container').style.display = 'none';
-            
-            overlay.style.display = 'flex';
+            buttonsEl.style.display = 'flex';
+            timerContainer.style.display = 'none';
+            answering = true;
+            showOverlay();
         }
 
         function checkAnswer(ans) {
-            const isCorrect = ans === gameData[currentRound].ans;
-            
-            if (isCorrect) {
-                playSound('correct');
-                overlay.style.display = 'none';
-                currentObj.classList.remove('glow-pulse');
-                
-                const rRect = catContainer.getBoundingClientRect();
-                const containerRect = document.querySelector('.game-container').getBoundingClientRect();
-                const targetLeft = rRect.left - containerRect.left + (rRect.width / 2) - (currentObj.offsetWidth / 2);
-                const targetTop = rRect.top - containerRect.top + (rRect.height / 2) - (currentObj.offsetHeight / 2);
+            if (!answering) return;
 
-                currentObj.style.transition = 'left 1s cubic-bezier(0.5, 0, 1, 0.5), top 1s cubic-bezier(0.5, 0, 1, 0.5), transform 1s, opacity 1.2s';
-                currentObj.style.left = `${targetLeft}px`;
-                currentObj.style.top = `${targetTop}px`;
-                currentObj.style.transform = 'scale(0.2)';
-                currentObj.style.opacity = '0';
+            if (ans === gameData[currentRound].ans) {
+                answering = false;
+                playSound('correct');
+                hideOverlay();
+                flyToMouth(currentObj);
 
                 setTimeout(() => {
                     currentObj.remove();
-                    
+
                     // Чередуем котика 2 и котика 3 после каждого правильного ответа
-                    const useCat3 = currentRound % 2 === 1;
-                    catImg.src = useCat3 ? CONFIG.catImages.victory : CONFIG.catImages.happy;
-                    
-                    catContainer.classList.add('bounce');
-                    setTimeout(() => catContainer.classList.remove('bounce'), 500);
+                    const mouth = catMouth();
+                    fx.crumbs(mouth.x, mouth.y, CONFIG.treats[currentRound % CONFIG.treats.length].crumbs, 22);
+                    setCat(currentRound % 2 === 1 ? 'victory' : 'happy');
+                    bounceCat();
 
                     setTimeout(showCorrectSentence, 2000);
-
                 }, 1000);
-
             } else {
                 playSound('wrong');
-                const modal = document.getElementById('quiz-modal');
-                modal.classList.add('shake');
-                setTimeout(() => modal.classList.remove('shake'), 400);
+                $('quiz-modal').animate(
+                    [0, -15, 15, -15, 0].map((x) => ({ transform: `translateX(${x}px)` })),
+                    { duration: 400, easing: 'ease-in-out' }
+                );
             }
         }
 
         function showCorrectSentence() {
-            sentenceEl.classList.remove('text-gray-800');
-            sentenceEl.classList.add('text-gray-800', 'text-pop');
             sentenceEl.innerHTML = gameData[currentRound].full;
-
-            document.getElementById('buttons-container').style.display = 'none';
-            
-            const timerContainer = document.getElementById('timer-container');
+            buttonsEl.style.display = 'none';
             timerContainer.style.display = 'block';
-            
-            overlay.style.display = 'flex';
-            triggerHappyCatEffect(); 
-            
-            const timerBar = document.getElementById('timer-bar');
-            timerBar.style.transition = 'none';
-            timerBar.style.width = '100%';
-            void timerBar.offsetWidth; // Reflow
-            
-            timerBar.style.transition = 'width 7s linear';
-            timerBar.style.width = '0%';
-            
+            showOverlay();
+            triggerHappyCatEffect();
+
+            timerBar.animate(
+                [{ transform: 'translateX(0)' }, { transform: 'translateX(-100%)' }],
+                { duration: 7000, fill: 'forwards' }
+            );
+
             setTimeout(() => {
-                overlay.style.display = 'none';
-                catImg.src = CONFIG.catImages.start; // Возвращаем Котика 1
-                
+                hideOverlay();
+                setCat('start'); // Возвращаем Котика 1
+
                 currentRound++;
                 updateScore();
-                
+
                 if (currentRound < CONFIG.targetScore) {
                     spawnObject();
                 } else {
@@ -443,91 +843,75 @@
             }, 7000);
         }
 
+        /* ---------- Финал ---------- */
         function playFinalSequence() {
-            const createSpecialFood = (url, startX) => {
-                const obj = document.createElement('div');
-                obj.className = 'game-object pointer-events-none z-[60]';
-                obj.innerHTML = `<img src="${url}" alt="special food">`;
-                document.getElementById('objects-layer').appendChild(obj);
-                obj.style.left = `${startX}px`;
-                obj.style.top = '-250px';
+            const foods = CONFIG.finalFoods.map((url, i) => {
+                const obj = createFood(url, 'special');
+                obj.dataset.x = scene.clientWidth * (i ? 0.7 : 0.3) - obj.offsetWidth / 2;
+                place(obj, obj.dataset.x, -250);
                 return obj;
-            };
-
-            const w = window.innerWidth;
-            const f5 = createSpecialFood(CONFIG.finalFoods[0], w * 0.3 - 75);
-            const f6 = createSpecialFood(CONFIG.finalFoods[1], w * 0.7 - 75);
+            });
 
             setTimeout(() => {
-                f5.style.transition = 'top 1.5s ease-out';
-                f6.style.transition = 'top 1.5s ease-out';
-                f5.style.top = '30%';
-                f6.style.top = '30%';
-                f5.classList.add('glow-pulse');
-                f6.classList.add('glow-pulse');
+                foods.forEach((f) => {
+                    f.style.transition = 'transform 1.5s ease-out';
+                    place(f, f.dataset.x, scene.clientHeight * 0.3);
+                    f.classList.add('ready');
+                });
             }, 100);
 
             setTimeout(() => {
-                const rRect = catContainer.getBoundingClientRect();
-                const containerRect = document.querySelector('.game-container').getBoundingClientRect();
-                const targetLeft = rRect.left - containerRect.left + (rRect.width / 2) - 75;
-                const targetTop = rRect.top - containerRect.top + (rRect.height / 2) - 75;
-
-                [f5, f6].forEach(f => {
-                    f.style.transition = 'left 1s cubic-bezier(0.5, 0, 1, 0.5), top 1s cubic-bezier(0.5, 0, 1, 0.5), transform 1s, opacity 1.2s';
-                    f.style.left = `${targetLeft}px`;
-                    f.style.top = `${targetTop}px`;
-                    f.style.transform = 'scale(0.2)';
-                    f.style.opacity = '0';
-                });
+                foods.forEach(flyToMouth);
                 playSound('correct');
             }, 2500);
 
             setTimeout(() => {
-                f5.remove();
-                f6.remove();
-                catImg.src = CONFIG.catImages.victory; // Котик 3 (самый счастливый)
-                catContainer.classList.add('bounce');
+                foods.forEach((f) => f.remove());
+                const mouth = catMouth();
+                fx.crumbs(mouth.x, mouth.y, CONFIG.finalCrumbs, 36);
+                setCat('victory'); // Котик 3 (самый счастливый)
+                bounceCat();
                 triggerHappyCatEffect();
             }, 3500);
 
-            setTimeout(() => {
-                showVictory();
-            }, 5500);
+            setTimeout(showVictory, 5500);
         }
 
         function showVictory() {
-            document.getElementById('victory-bg').style.display = 'block';
-            
-            const vText = document.getElementById('victory-text');
+            dim.classList.add('victory');
+
+            const vText = $('victory-text');
             vText.style.display = 'flex';
-            vText.style.opacity = '1';
-            
             triggerHappyCatEffect();
-            
+
             setTimeout(() => {
-                vText.style.opacity = '0'; 
-                
+                vText.style.opacity = '0';
+
                 setTimeout(() => {
                     vText.style.display = 'none';
-                    
-                    catContainer.classList.remove('z-10');
-                    catContainer.classList.add('z-[60]'); 
-                    
-                    const playBtn = document.getElementById('play-again-btn');
+                    catContainer.classList.add('on-top');
+
+                    const playBtn = $('play-again-btn');
                     playBtn.style.display = 'block';
-                    
                     setTimeout(() => {
                         playBtn.style.opacity = '1';
                         playBtn.style.pointerEvents = 'auto';
                     }, 50);
-                    
-                    triggerHappyCatEffect(); 
-                    
+
+                    triggerHappyCatEffect();
                 }, 1000);
-                
-            }, 5000); 
+            }, 5000);
         }
+
+        /* ---------- Запуск ---------- */
+        window.addEventListener('resize', () => {
+            fx.resize();
+            // Еда остаётся у правого края и после поворота экрана
+            if (currentObj && currentObj.isConnected && !currentObj.getAnimations().some((a) => !(a instanceof CSSTransition))) {
+                currentObj.style.transition = 'none';
+                place(currentObj, foodRest(currentObj), foodTop());
+            }
+        });
 
         window.onload = () => {
             // Перемешиваем массив с вопросами (Алгоритм Фишера-Йетса)
@@ -536,9 +920,20 @@
                 [gameData[i], gameData[j]] = [gameData[j], gameData[i]];
             }
 
+            // Пылинки в солнечном свете
+            $('motes').innerHTML = Array.from({ length: 14 }, () => {
+                const size = 5 + Math.random() * 9, time = 9 + Math.random() * 9;
+                return `<i class="mote" style="left:${Math.random() * 100}%;top:${10 + Math.random() * 65}%;width:${size}px;height:${size}px;` +
+                    `--dx:${(Math.random() - 0.5) * 140}px;--dy:${-40 - Math.random() * 110}px;animation-duration:${time}s;animation-delay:${-Math.random() * time}s"></i>`;
+            }).join('');
+
+            fx.resize();
             updateScore();
-            catImg.src = CONFIG.catImages.start;
+            scene.classList.add('loaded');
             setTimeout(spawnObject, 500);
+
+            // Картинки еды загружаются заранее, пока игрок смотрит на первую
+            [...CONFIG.treats.map((t) => t.img), ...CONFIG.finalFoods].forEach((src) => { new Image().src = src; });
         };
     </script>
 </body>
